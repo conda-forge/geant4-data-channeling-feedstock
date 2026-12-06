@@ -1,0 +1,42 @@
+schema_version: 1
+
+context:
+  dataset_name: CHANNELING
+  version: "2.0.0"
+  # Geant4's own name for this version, used in the tarball and directory names
+  version_canonical_geant4: "2.0"
+  env_var: G4CHANNELINGDATA
+  name: geant4-data-${{ dataset_name | lower }}
+  install_dir: share/Geant4/data/${{ dataset_name }}${{ version_canonical_geant4 }}
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://geant4-data.web.cern.ch/geant4-data/datasets/G4${{ dataset_name }}.${{ version_canonical_geant4 }}.tar.gz
+  sha256: 662159288644e07b79d7fe091efbebba52b59546b3dc6f5d285b976ad12f2d06
+  target_directory: dataset
+
+build:
+  number: 1
+  noarch: generic
+  script:
+    - mkdir -p ${PREFIX}/${{ install_dir }}
+    - cp -r dataset/* ${PREFIX}/${{ install_dir }}
+    - ${RECIPE_DIR}/create_activation_scripts.sh ${{ name }} ${{ env_var }} ${{ install_dir }}
+
+tests:
+  - script:
+      - test "$(printenv ${{ env_var }})" = "${CONDA_PREFIX}/${{ install_dir }}"
+      - test -d "${CONDA_PREFIX}/${{ install_dir }}"
+
+about:
+  homepage: https://geant4.web.cern.ch/
+  summary: "GEANT4 data files for the simulations of channeling trajectories"
+  license: LicenseRef-Geant4
+  license_file: CREDIT
+
+extra:
+  recipe-maintainers:
+    - tkittel
