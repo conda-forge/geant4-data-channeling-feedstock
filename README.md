@@ -187,5 +187,6 @@ In order to produce a uniquely identifiable distribution:
 Feedstock Maintainers
 =====================
 
+* [@conda-forge/geant4](https://github.com/orgs/conda-forge/teams/geant4/)
 * [@tkittel](https://github.com/tkittel/)
 
