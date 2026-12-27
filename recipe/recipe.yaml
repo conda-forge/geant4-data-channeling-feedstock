@@ -42,3 +42,4 @@ about:
 extra:
   recipe-maintainers:
     - tkittel
+    - conda-forge/geant4
